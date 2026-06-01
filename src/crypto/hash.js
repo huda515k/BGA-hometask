@@ -1,15 +1,17 @@
-const { notImplemented } = require('../util/notImplemented');
+const crypto = require('crypto');
+
 /** @see tests/unit/crypto/hash.test.js */
 function sha256(data) {
-  notImplemented('sha256');
+  return crypto.createHash('sha256').update(data).digest('hex');
 }
 
 function hashObject(obj) {
-  notImplemented('hashObject');
+  return sha256(JSON.stringify(obj));
 }
 
 function meetsDifficulty(hash, difficulty) {
-  notImplemented('meetsDifficulty');
+  const prefix = '0'.repeat(difficulty);
+  return hash.startsWith(prefix);
 }
 
 module.exports = { sha256, hashObject, meetsDifficulty };

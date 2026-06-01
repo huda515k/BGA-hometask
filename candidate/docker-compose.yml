@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  node1:
+    build: 
+      context: ..
+      dockerfile: candidate/Dockerfile
+    environment:
+      - PORT=3001
+      - P2P_PORT=6001
+    ports:
+      - "3001:3001"
+      - "6001:6001"
+
+  node2:
+    build: 
+      context: ..
+      dockerfile: candidate/Dockerfile
+    environment:
+      - PORT=3002
+      - P2P_PORT=6002
+      - PEER_HOST=node1
+      - PEER_PORT=6001
+    ports:
+      - "3002:3002"
+      - "6002:6002"
+    depends_on:
+      - node1
